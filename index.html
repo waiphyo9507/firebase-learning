@@ -1,28 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-     <h1>Firebase Learning</h1>
-    <script type="module">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student List - Firebase CRUD</title>
 
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-        import { getFirestore } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
-        const firebaseConfig = {
-  apiKey: "AIzaSyDuzhE3eqO323_9gUOQQpwXiVkBlUkQDho",
-  authDomain: "fir-learning-806da.firebaseapp.com",
-  projectId: "fir-learning-806da",
-  storageBucket: "fir-learning-806da.firebasestorage.app",
-  messagingSenderId: "169798256211",
-  appId: "1:169798256211:web:c9f79f1549e919f4fd68a6"
-};
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-const app =initializeApp(firebaseConfig);
-const db = getFirestore(app);
-console.log(db);
-    </script>
-</body>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7fb;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+        background-color: #ffffff;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        text-align: center;
+        color: #1e293b;
+        font-size: 26px;
+        margin-bottom: 25px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+      }
+
+      button {
+        padding: 13px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      button:hover {
+        background-color: #1d4ed8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Student List (Firebase CRUD)</h1>
+
+      <form id="student-form">
+        <input type="text" id="name" placeholder="Student name" required />
+
+        <input type="number" id="age" placeholder="Age" required />
+
+        <button type="button" id="save-btn">Add Student</button>
+      </form>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
 </html>
